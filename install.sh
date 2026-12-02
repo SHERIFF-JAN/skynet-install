@@ -63,4 +63,6 @@ ver="$(cat "$DEST/VERSION" 2>/dev/null || echo '?')"
 ok "REM Bot v${ver} распакован в ${DEST}"
 chmod +x "$DEST/rembot-install.sh"
 cd "$DEST"
+# Быстрая установка по умолчанию: спрашиваются только обязательные поля. Полный мастер: REMBOT_QUICK=0.
+export REMBOT_QUICK="${REMBOT_QUICK:-1}"
 exec bash "$DEST/rembot-install.sh" <"$TTY"
